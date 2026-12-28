@@ -1,23 +1,412 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ръководство за използване на Split Bill – Ever Funny.">
 <title>Ръководство за Split Bill – Ever Funny</title>
+
 <style>
-:root{--primary:#00B4D8;--accent:#CAF0F8;--ink:#17323A;--muted:#587078;--border:#D8EDF1}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#E8F9FC 0,#F2FBFD 280px);line-height:1.65}.wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:38px 0 56px}header{padding:34px 28px;border-radius:24px;color:#083B48;background:linear-gradient(135deg,var(--accent),#E9FBFE 60%,#FFE8D9);border:1px solid #C9EDF3;margin-bottom:22px}.eyebrow{margin:0 0 8px;color:#087F98;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}h1{margin:0;font-size:clamp(2rem,6vw,3rem);line-height:1.12}header p{max-width:650px;margin:14px 0 0;color:#31545D;font-size:1.05rem}nav{display:flex;flex-wrap:wrap;gap:9px;padding:14px;margin-bottom:22px;background:#ffffffcc;border:1px solid var(--border);border-radius:16px}nav a{color:#087F98;text-decoration:none;font-weight:700;padding:7px 11px;border-radius:9px;background:#F0FBFD}section{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 5px 18px #0d59690b}h2{margin:0 0 12px;font-size:1.35rem;color:#087F98}h3{margin:18px 0 6px;font-size:1.05rem}p{margin:8px 0}ul,ol{padding-left:22px;margin:8px 0}li{margin:6px 0}.tip{padding:13px 15px;margin-top:14px;border-left:4px solid var(--primary);border-radius:10px;background:#EFFBFD;color:#31545D}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding-left:42px;margin:14px 0}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;color:white;background:var(--primary);font-weight:800}.mode{display:inline-block;padding:3px 9px;border-radius:8px;background:#E8F9FC;color:#087F98;font-weight:800}footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px 8px 0}@media(max-width:560px){.wrap{width:calc(100% - 20px);padding-top:14px}header,section{padding:20px;border-radius:16px}nav{gap:6px}nav a{font-size:.9rem}}
+:root {
+  --primary: #00B4D8;
+  --accent: #CAF0F8;
+  --ink: #17323A;
+  --muted: #587078;
+  --border: #D8EDF1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg,#E8F9FC 0,#F2FBFD 280px);
+  line-height: 1.65;
+}
+
+.wrap {
+  width: min(900px,calc(100% - 32px));
+  margin: auto;
+  padding: 38px 0 56px;
+}
+
+header {
+  padding: 34px 28px;
+  border-radius: 24px;
+  color: #083B48;
+  background: linear-gradient(135deg,var(--accent),#E9FBFE 60%,#FFE8D9);
+  border: 1px solid #C9EDF3;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #087F98;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem,6vw,3rem);
+  line-height: 1.12;
+}
+
+header p {
+  max-width: 650px;
+  margin: 14px 0 0;
+  color: #31545D;
+  font-size: 1.05rem;
+}
+
+.language-switch {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.language-switch button {
+  border: 2px solid var(--primary);
+  border-radius: 30px;
+  padding: 9px 24px;
+  background: white;
+  color: #08718A;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  background: var(--primary);
+  color: white;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px;
+  margin-bottom: 22px;
+  background: #ffffffcc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+nav a {
+  color: #087F98;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #F0FBFD;
+}
+
+section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 5px 18px #0d59690b;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  color: #087F98;
+}
+
+h3 {
+  margin: 18px 0 6px;
+  font-size: 1.05rem;
+}
+
+p { margin: 8px 0; }
+
+ul, ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+li { margin: 6px 0; }
+
+.tip {
+  padding: 13px 15px;
+  margin-top: 14px;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  background: #EFFBFD;
+  color: #31545D;
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 42px;
+  margin: 14px 0;
+}
+
+.steps li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--primary);
+  font-weight: 800;
+}
+
+.mode {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #E8F9FC;
+  color: #087F98;
+  font-weight: 800;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+  padding: 20px 8px 0;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width:560px) {
+  .wrap {
+    width: calc(100% - 20px);
+    padding-top: 14px;
+  }
+
+  header, section {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  nav { gap: 6px; }
+  nav a { font-size: .9rem; }
+}
+
+@media print {
+  .language-switch, nav { display: none; }
+}
 </style>
 </head>
-<body><main class="wrap">
-<header><p class="eyebrow">Ръководство за потребителя</p><h1>Split Bill – Ever Funny</h1><p>Разделяйте сметката лесно – сканирайте касовата бележка или добавете артикулите ръчно, изберете кой какво е консумирал и вижте сумата за всеки.</p></header>
-<nav aria-label="Съдържание"><a href="#start">Начало</a><a href="#scan">Сканиране</a><a href="#manual">Ръчно въвеждане</a><a href="#people">Участници</a><a href="#split">Разпределяне</a><a href="#result">Резултат</a><a href="#history">История</a><a href="#settings">Настройки</a></nav>
-<section id="start"><h2>1. Как да започнете</h2><p>От началния екран изберете дали да въведете сметката чрез снимка на касова бележка или да добавите артикулите ръчно. След въвеждането им преминете към участниците, разпределете покупките и прегледайте резултата.</p></section>
-<section id="scan"><h2>2. Сканиране на касова бележка</h2><ol class="steps"><li>Отворете екрана за сканиране.</li><li>Заснемете касовата бележка с камерата или изберете снимка от галерията.</li><li>Изчакайте автоматичното разпознаване на текста.</li><li>Прегледайте разпознатите артикули, количества и цени.</li><li>При нужда коригирайте информацията, преди да продължите.</li></ol><div class="tip"><strong>Съвет:</strong> Снимайте бележката ясно, на добра светлина, така че целият текст и цените да се виждат.</div></section>
-<section id="manual"><h2>3. Ръчно въвеждане на артикули</h2><ol><li>Отворете ръчното въвеждане.</li><li>Въведете името на артикула.</li><li>Посочете единичната цена и количеството.</li><li>Добавете артикула към сметката и повторете за останалите.</li></ol><p>Използвайте този начин, когато нямате снимка на бележката или предпочитате сами да въведете покупките.</p></section>
-<section id="people"><h2>4. Добавяне на участници</h2><p>В екрана за участници добавете имената на хората, между които ще се разделя сметката. Проверете дали всички участници са добавени, преди да разпределите артикулите.</p></section>
-<section id="split"><h2>5. Разпределяне на артикулите</h2><p>За всеки артикул изберете участниците, които ще поемат разхода. Налични са два начина:</p><h3><span class="mode">Поравно</span></h3><p>Сумата за артикула се разделя поравно между избраните участници. Това е стандартният режим.</p><h3><span class="mode">По бройки</span></h3><p>Използвайте този режим, когато участниците са взели различен брой от даден артикул. С бутоните „+“ и „−“ задайте количеството за всеки човек.</p><div class="tip"><strong>Пример:</strong> Ако артикулът е с количество 3, можете да зададете 2 броя за Иван и 1 брой за Драган. Можете да разпределите и трите броя на един участник.</div><p>В режим „По бройки“ общото разпределено количество трябва да съвпада с количеството на артикула, за да продължите.</p></section>
-<section id="result"><h2>6. Преглед на резултата</h2><p>На екрана с резултата ще видите общата сметка, артикулите на всеки участник и сумата, която той трябва да заплати. При разпределяне по бройки се показва и определеното количество. Проверете резултатите и потвърдете запазването на сметката.</p></section>
-<section id="history"><h2>7. История на сметките</h2><p>От раздел „История“ можете да преглеждате запазените приключени сметки и разпределението на сумите между участниците.</p></section>
-<section id="settings"><h2>8. Настройки</h2><p>От настройките можете да изберете светла, тъмна или системна тема на приложението. Там са достъпни и информационните страници на Split Bill – Ever Funny.</p></section>
-<footer><p>Split Bill – Ever Funny</p><p>Разделяйте сметките лесно и без излишни сметки наум!</p></footer>
-</main></body></html>
+
+<body>
+<main class="wrap">
+
+<header>
+  <p class="eyebrow" id="eyebrow">Ръководство за потребителя</p>
+  <h1>Split Bill – Ever Funny</h1>
+  <p id="intro">
+    Разделяйте сметката лесно – сканирайте касовата бележка или добавете артикулите ръчно, изберете кой какво е консумирал и вижте сумата за всеки.
+  </p>
+</header>
+
+<div class="language-switch">
+  <button id="bgbtn" class="active" aria-pressed="true" onclick="setLanguage('bg')">🇧🇬 Български</button>
+  <button id="enbtn" aria-pressed="false" onclick="setLanguage('en')">🇬🇧 English</button>
+</div>
+
+<nav aria-label="Contents" id="navigation">
+  <a href="#start" data-bg="Начало" data-en="Getting started">Начало</a>
+  <a href="#scan" data-bg="Сканиране" data-en="Scanning">Сканиране</a>
+  <a href="#manual" data-bg="Ръчно въвеждане" data-en="Manual entry">Ръчно въвеждане</a>
+  <a href="#people" data-bg="Участници" data-en="Participants">Участници</a>
+  <a href="#split" data-bg="Разпределяне" data-en="Splitting">Разпределяне</a>
+  <a href="#result" data-bg="Резултат" data-en="Results">Резултат</a>
+  <a href="#history" data-bg="История" data-en="History">История</a>
+  <a href="#settings" data-bg="Настройки" data-en="Settings">Настройки</a>
+</nav>
+
+<div id="content-bg" lang="bg">
+
+<section id="start">
+<h2>1. Как да започнете</h2>
+<p>От началния екран изберете дали да въведете сметката чрез снимка на касова бележка или да добавите артикулите ръчно. След въвеждането им преминете към участниците, разпределете покупките и прегледайте резултата.</p>
+</section>
+
+<section id="scan">
+<h2>2. Сканиране на касова бележка</h2>
+<ol class="steps">
+<li>Отворете екрана за сканиране.</li>
+<li>Заснемете касовата бележка с камерата или изберете снимка от галерията.</li>
+<li>Изчакайте автоматичното разпознаване на текста.</li>
+<li>Прегледайте разпознатите артикули, количества и цени.</li>
+<li>При нужда коригирайте информацията, преди да продължите.</li>
+</ol>
+<div class="tip"><strong>Съвет:</strong> Снимайте бележката ясно, на добра светлина, така че целият текст и цените да се виждат.</div>
+</section>
+
+<section id="manual">
+<h2>3. Ръчно въвеждане на артикули</h2>
+<ol>
+<li>Отворете ръчното въвеждане.</li>
+<li>Въведете името на артикула.</li>
+<li>Посочете единичната цена и количеството.</li>
+<li>Добавете артикула към сметката и повторете за останалите.</li>
+</ol>
+<p>Използвайте този начин, когато нямате снимка на бележката или предпочитате сами да въведете покупките.</p>
+</section>
+
+<section id="people">
+<h2>4. Добавяне на участници</h2>
+<p>В екрана за участници добавете имената на хората, между които ще се разделя сметката. Проверете дали всички участници са добавени, преди да разпределите артикулите.</p>
+</section>
+
+<section id="split">
+<h2>5. Разпределяне на артикулите</h2>
+<p>За всеки артикул изберете участниците, които ще поемат разхода. Налични са два начина:</p>
+<h3><span class="mode">Поравно</span></h3>
+<p>Сумата за артикула се разделя поравно между избраните участници. Това е стандартният режим.</p>
+<h3><span class="mode">По бройки</span></h3>
+<p>Използвайте този режим, когато участниците са взели различен брой от даден артикул. С бутоните „+“ и „−“ задайте количеството за всеки човек.</p>
+<div class="tip"><strong>Пример:</strong> Ако артикулът е с количество 3, можете да зададете 2 броя за Иван и 1 брой за Драган. Можете да разпределите и трите броя на един участник.</div>
+<p>В режим „По бройки“ общото разпределено количество трябва да съвпада с количеството на артикула, за да продължите.</p>
+</section>
+
+<section id="result">
+<h2>6. Преглед на резултата</h2>
+<p>На екрана с резултата ще видите общата сметка, артикулите на всеки участник и сумата, която той трябва да заплати. При разпределяне по бройки се показва и определеното количество. Проверете резултатите и потвърдете запазването на сметката.</p>
+</section>
+
+<section id="history">
+<h2>7. История на сметките</h2>
+<p>От раздел „История“ можете да преглеждате запазените приключени сметки и разпределението на сумите между участниците.</p>
+</section>
+
+<section id="settings">
+<h2>8. Настройки</h2>
+<p>От настройките можете да изберете светла, тъмна или системна тема на приложението. Там са достъпни и информационните страници на Split Bill – Ever Funny.</p>
+</section>
+
+</div>
+
+<div id="content-en" lang="en" hidden>
+
+<section id="start-en">
+<h2>1. Getting started</h2>
+<p>On the home screen, choose whether to enter your bill by taking a photo of a receipt or by adding items manually. Once the items have been entered, proceed to participants, assign the purchases, and review the results.</p>
+</section>
+
+<section id="scan-en">
+<h2>2. Scanning a receipt</h2>
+<ol class="steps">
+<li>Open the scanning screen.</li>
+<li>Take a photo of the receipt with your camera or select an image from your gallery.</li>
+<li>Wait for the text to be recognized automatically.</li>
+<li>Review the recognized items, quantities, and prices.</li>
+<li>Correct any information if necessary before continuing.</li>
+</ol>
+<div class="tip"><strong>Tip:</strong> Take a clear photo in good lighting, making sure the entire receipt, including all text and prices, is visible.</div>
+</section>
+
+<section id="manual-en">
+<h2>3. Adding items manually</h2>
+<ol>
+<li>Open the manual entry screen.</li>
+<li>Enter the name of the item.</li>
+<li>Specify the unit price and quantity.</li>
+<li>Add the item to the bill and repeat for the remaining items.</li>
+</ol>
+<p>Use this method when you do not have a receipt photo or prefer to enter the purchases yourself.</p>
+</section>
+
+<section id="people-en">
+<h2>4. Adding participants</h2>
+<p>On the participants screen, add the names of the people who will share the bill. Make sure everyone has been added before assigning the items.</p>
+</section>
+
+<section id="split-en">
+<h2>5. Splitting the items</h2>
+<p>For each item, select the participants who will share its cost. Two methods are available:</p>
+<h3><span class="mode">Equally</span></h3>
+<p>The item's cost is divided equally among the selected participants. This is the default mode.</p>
+<h3><span class="mode">By quantity</span></h3>
+<p>Use this mode when participants have taken different quantities of an item. Use the "+" and "−" buttons to assign the quantity for each person.</p>
+<div class="tip"><strong>Example:</strong> If an item has a quantity of 3, you can assign 2 units to Ivan and 1 unit to Dragan. You can also assign all three units to a single participant.</div>
+<p>In "By quantity" mode, the total assigned quantity must match the item's total quantity before you can continue.</p>
+</section>
+
+<section id="result-en">
+<h2>6. Reviewing the results</h2>
+<p>The results screen shows the total bill, each participant's items, and the amount they need to pay. When splitting by quantity, the assigned quantity is also displayed. Review the results and confirm saving the bill.</p>
+</section>
+
+<section id="history-en">
+<h2>7. Bill history</h2>
+<p>In the "History" section, you can review saved completed bills and see how the amounts were distributed among participants.</p>
+</section>
+
+<section id="settings-en">
+<h2>8. Settings</h2>
+<p>In Settings, you can choose a light, dark, or system theme for the app. You can also access the information pages for Split Bill – Ever Funny.</p>
+</section>
+
+</div>
+
+<footer>
+<p>Split Bill – Ever Funny</p>
+<p id="footer-text">Разделяйте сметките лесно и без излишни сметки наум!</p>
+</footer>
+
+</main>
+
+<script>
+function setLanguage(which) {
+  const isBg = which === "bg";
+
+  document.getElementById("content-bg").hidden = !isBg;
+  document.getElementById("content-en").hidden = isBg;
+
+  document.getElementById("bgbtn").classList.toggle("active", isBg);
+  document.getElementById("enbtn").classList.toggle("active", !isBg);
+
+  document.getElementById("bgbtn").setAttribute("aria-pressed", String(isBg));
+  document.getElementById("enbtn").setAttribute("aria-pressed", String(!isBg));
+
+  document.documentElement.lang = isBg ? "bg" : "en";
+
+  document.title = isBg
+    ? "Ръководство за Split Bill – Ever Funny"
+    : "Split Bill – Ever Funny User Guide";
+
+  document.getElementById("eyebrow").textContent = isBg
+    ? "Ръководство за потребителя"
+    : "User Guide";
+
+  document.getElementById("intro").textContent = isBg
+    ? "Разделяйте сметката лесно – сканирайте касовата бележка или добавете артикулите ръчно, изберете кой какво е консумирал и вижте сумата за всеки."
+    : "Split your bill with ease – scan a receipt or add items manually, choose who consumed what, and see how much each person owes.";
+
+  document.getElementById("footer-text").textContent = isBg
+    ? "Разделяйте сметките лесно и без излишни сметки наум!"
+    : "Split bills easily, without the hassle of mental math!";
+
+  document.querySelectorAll("#navigation a").forEach(link => {
+    link.textContent = isBg ? link.dataset.bg : link.dataset.en;
+  });
+}
+</script>
+
+</body>
+</html>
