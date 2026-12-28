@@ -23,7 +23,10 @@ footer{text-align:center;margin-top:18px}[hidden]{display:none!important}
 </head>
 <body><div class="wrap">
 <header><span class="brand">Split Bill – Ever Funny</span><h1 id="heading">Политика за поверителност</h1><p class="sub" id="subheading">Как приложението обработва вашата информация</p></header>
-<nav aria-label="Language"><button id="bgbtn" aria-pressed="true" onclick="lang('bg')">Български</button><button id="enbtn" aria-pressed="false" onclick="lang('en')">English</button></nav>
+<nav aria-label="Language">
+  <button id="bgbtn" aria-pressed="true" onclick="setLanguage('bg')">Български</button>
+  <button id="enbtn" aria-pressed="false" onclick="setLanguage('en')">English</button>
+</nav>
 <main>
 <article id="bg" lang="bg">
 <p class="meta"><b>Последна актуализация:</b> 10 декември 2026 г.</p>
@@ -83,15 +86,24 @@ footer{text-align:center;margin-top:18px}[hidden]{display:none!important}
 </article>
 </main><footer>Split Bill – Ever Funny</footer></div>
 <script>
-function lang(which){
- const bg=which==='bg';
- document.getElementById('bg').hidden=!bg;
- document.getElementById('en').hidden=bg;
- document.getElementById('bgbtn').setAttribute('aria-pressed',String(bg));
- document.getElementById('enbtn').setAttribute('aria-pressed',String(!bg));
- document.documentElement.lang=bg?'bg':'en';
- document.getElementById('heading').textContent=bg?'Политика за поверителност':'Privacy Policy';
- document.getElementById('subheading').textContent=bg?'Как приложението обработва вашата информация':'How the app processes your information';
+function setLanguage(which) {
+  const isBg = which === "bg";
+
+  document.getElementById("bg").hidden = !isBg;
+  document.getElementById("en").hidden = isBg;
+
+  document.getElementById("bgbtn").setAttribute("aria-pressed", String(isBg));
+  document.getElementById("enbtn").setAttribute("aria-pressed", String(!isBg));
+
+  document.documentElement.lang = isBg ? "bg" : "en";
+
+  document.getElementById("heading").textContent = isBg
+    ? "Политика за поверителност"
+    : "Privacy Policy";
+
+  document.getElementById("subheading").textContent = isBg
+    ? "Как приложението обработва вашата информация"
+    : "How the app processes your information";
 }
 </script>
 </body></html>
